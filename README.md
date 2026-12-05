@@ -1,70 +1,83 @@
+# Real Estate Tokenization Gateway (`ESTATE / X`)
 
-# Real Estate Tokenization Gateway
+An educational, full-stack prototype for exploring fictional commercial real estate buildings in 3D, inspecting floors and units, simulating fractional investments, issuing ERC-1155 testnet/local tokens, tracking portfolio ownership, claiming Merkle-proof simulated distributions, and trading fixed-price demo listings.
 
-An interactive platform for exploring fictional commercial
-real estate properties, simulating fractional investments,
-and issuing blockchain-based property tokens.
+> **Educational Prototype Disclaimer:** All properties, valuations, simulated payments, rental yields, and token values are fictional. This software does not create legal ownership of any underlying property and does not constitute a regulated investment offering.
 
-## Project Overview
+## Workspaces
 
-The Real Estate Tokenization Gateway is an educational
-prototype designed to demonstrate how commercial real
-estate can be represented through fractional digital tokens.
+- [frontend/](file:///c:/Users/Ansh/Desktop/real-estate-tokenization/frontend) — React 19, TypeScript, Vite, Tailwind CSS v4, React Three Fiber, ethers.js v6, Recharts, `qrcode.react`
+- [backend/](file:///c:/Users/Ansh/Desktop/real-estate-tokenization/backend) — Python 3.13, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 19, Argon2, PyJWT, Web3.py
+- [blockchain/](file:///c:/Users/Ansh/Desktop/real-estate-tokenization/blockchain) — Solidity 0.8.28, OpenZeppelin 5.6.1, Hardhat 3 (`PropertyUnits`, `DemoINR`, `DividendDistributor`, `PropertyMarketplace`)
+- [docs/](file:///c:/Users/Ansh/Desktop/real-estate-tokenization/docs) — Architecture, database, API, smart contracts, test plan, and deployment guides
 
-Users can explore interactive 3D buildings, inspect floors
-and individual units, calculate investments, connect crypto
-wallets, and track their token holdings.
+## Quick Start (Windows)
 
-## Key Features
+### 1. Database (PostgreSQL 19)
 
-- Interactive 3D commercial buildings
-- Clickable floors and property units
-- Fractional investment calculator
-- Investor portfolio dashboard
-- MetaMask wallet integration
-- ERC-1155 property tokens
-- Simulated rental dividend distributions
-- Secondary token marketplace
-- Responsive mobile and desktop interface
+Ensure PostgreSQL 19 is running on port `5432`, then create the database user and schema:
 
-## Technology Stack
+```sql
+CREATE USER gateway_app WITH PASSWORD 'CHANGE_ME';
+CREATE DATABASE property_gateway OWNER gateway_app;
+GRANT ALL PRIVILEGES ON DATABASE property_gateway TO gateway_app;
+```
 
-### Frontend
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Three.js
-- React Three Fiber
+Copy `backend/.env.example` to `backend/.env`, update `DATABASE_URL` with your password, and run migrations:
 
-### Backend
-- Python
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
+```powershell
+cd backend
+.\.venv\Scripts\alembic.exe upgrade head
+```
 
-### Blockchain
-- Solidity
-- Hardhat
-- OpenZeppelin
-- ethers.js
-- MetaMask
+### 2. Local Blockchain (Hardhat 3)
 
-## Project Structure
+```powershell
+cd blockchain
+npx hardhat node
+```
 
-- frontend/ - Responsive investor-facing application
-- backend/ - REST API and database management
-- blockchain/ - Smart contracts and blockchain scripts
-- docs/ - Project documentation and technical notes
+In another terminal:
 
-## Project Status
+```powershell
+cd blockchain
+npx hardhat run scripts/deploy-local.ts --network localhost
+```
 
-Under development.
+Paste the deployed contract addresses into `backend/.env` and `frontend/.env.local`.
 
-## Disclaimer
+### 3. Backend API (FastAPI)
 
-This project is an educational prototype.
-All properties, investments, payments, token values,
-and rental distributions are fictional.
+```powershell
+cd backend
+.\.venv\Scripts\uvicorn.exe app.main:app --reload
+```
 
-It does not support real investments or payments.
+### 4. Frontend App (Vite)
+
+```powershell
+cd frontend
+npm run dev
+```
+
+## Verification Commands
+
+```powershell
+# Smart contract tests
+cd blockchain
+npx hardhat test
+
+# Backend unit & API tests
+cd ..\backend
+.\.venv\Scripts\python.exe -m pytest -q
+
+# Frontend production build & lint
+cd ..\frontend
+npm run build
+npm run lint
+```
+
+## Seeded Demo Accounts (Development Only)
+
+- **Demo Investor (KYC Verified):** `investor@estatex.demo` / `DemoInvestor123!`
+- **Demo Admin:** `admin@estatex.demo` / `DemoAdmin123!`
