@@ -7,6 +7,6 @@ export type { PropertyMarketplace } from './PropertyMarketplace.js';
 export type { PropertyUnits } from './PropertyUnits.js';
 export * as factories from './factories/index.js';
 export { DemoINR__factory } from './factories/DemoINR__factory.js';
+export { PropertyMarketplace__factory } from './factories/PropertyMarketplace__factory.js';
 export { DividendDistributor__factory } from './factories/DividendDistributor__factory.js';
 export { PropertyUnits__factory } from './factories/PropertyUnits__factory.js';
-export { PropertyMarketplace__factory } from './factories/PropertyMarketplace__factory.js';

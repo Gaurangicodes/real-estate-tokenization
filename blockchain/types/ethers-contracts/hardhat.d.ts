@@ -11,24 +11,24 @@ import * as Contracts from "./index.js";
 declare module "@nomicfoundation/hardhat-ethers/types" {
   interface HardhatEthersHelpers extends HardhatEthersHelpersBase {
   getContractFactory(name: 'DemoINR', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.DemoINR__factory>
+getContractFactory(name: 'PropertyMarketplace', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PropertyMarketplace__factory>
 getContractFactory(name: 'DividendDistributor', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.DividendDistributor__factory>
 getContractFactory(name: 'PropertyUnits', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PropertyUnits__factory>
-getContractFactory(name: 'PropertyMarketplace', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PropertyMarketplace__factory>
 
   getContractAt(name: 'DemoINR', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.DemoINR>
+getContractAt(name: 'PropertyMarketplace', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PropertyMarketplace>
 getContractAt(name: 'DividendDistributor', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.DividendDistributor>
 getContractAt(name: 'PropertyUnits', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PropertyUnits>
-getContractAt(name: 'PropertyMarketplace', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PropertyMarketplace>
 
   deployContract(name: 'DemoINR', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.DemoINR>
+deployContract(name: 'PropertyMarketplace', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyMarketplace>
 deployContract(name: 'DividendDistributor', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.DividendDistributor>
 deployContract(name: 'PropertyUnits', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyUnits>
-deployContract(name: 'PropertyMarketplace', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyMarketplace>
 
   deployContract(name: 'DemoINR', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.DemoINR>
+deployContract(name: 'PropertyMarketplace', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyMarketplace>
 deployContract(name: 'DividendDistributor', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.DividendDistributor>
 deployContract(name: 'PropertyUnits', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyUnits>
-deployContract(name: 'PropertyMarketplace', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PropertyMarketplace>
 
     // default types
     getContractFactory(
