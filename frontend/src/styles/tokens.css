@@ -1,0 +1,42 @@
+
+:root {
+  /* Main surfaces */
+  --color-background: #F5F4F0;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #ECEAE4;
+  --color-surface-hover: #E5E2D9;
+
+  /* Typography */
+  --color-text: #242A2C;
+  --color-text-secondary: #747A7B;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #DCDDD8;
+
+  /* Brand accents */
+  --color-accent: #8B7355;
+  --color-accent-hover: #735D43;
+
+  /* Status colours */
+  --color-positive: #287D6B;
+  --color-warning: #B47B35;
+  --color-danger: #B6534B;
+
+  /* 3D viewer */
+  --color-viewer-background: #E8E7E1;
+  --color-viewer-building: #9CA7A5;
+  --color-viewer-selected: #8B7355;
+
+  /* Typography */
+  --font-heading: "DM Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Geometry */
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+
+  /* Layout */
+  --page-max-width: 1600px;
+}
